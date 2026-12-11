@@ -1,4 +1,4 @@
-:root {
+ :root {
   color-scheme: light;
   --color-text: #2B2B2B;
   --color-background: #FAF8F5;
@@ -27,6 +27,23 @@ body {
   line-height: 1.6;
 }
 
+.skip-link {
+  position: absolute;
+  z-index: 1;
+  top: 0.5rem;
+  left: 0.5rem;
+  padding: 0.75rem 1rem;
+  transform: translateY(-160%);
+  border-radius: 0.5rem;
+  color: #FFFFFF;
+  background: var(--color-accent);
+  font-weight: 600;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
 .site-header,
 main,
 .site-footer {
@@ -39,7 +56,7 @@ main,
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding-block: 1rem;
+  padding-block: 0.75rem;
   border-bottom: 1px solid var(--color-border);
 }
 
@@ -50,11 +67,24 @@ main,
   text-decoration: none;
 }
 
-nav a,
+.nav-link,
 .more-info a {
   color: var(--color-accent);
   font-weight: 600;
   text-underline-offset: 0.2em;
+}
+
+.nav-link {
+  display: inline-block;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--color-accent);
+  border-radius: 0.5rem;
+  text-decoration: none;
+}
+
+.nav-link:hover,
+.more-info a:hover {
+  text-decoration-thickness: 2px;
 }
 
 a:focus-visible {
@@ -64,11 +94,11 @@ a:focus-visible {
 }
 
 .intro {
-  padding-block: 2rem 1.5rem;
+  padding-block: 1.25rem 1rem;
 }
 
 .eyebrow {
-  margin: 0 0 0.4rem;
+  margin: 0 0 0.25rem;
   color: var(--color-accent);
   font-weight: 600;
 }
@@ -82,30 +112,30 @@ p {
 
 h1 {
   margin: 0;
-  font-size: clamp(2rem, 8vw, 3rem);
-  line-height: 1.15;
+  font-size: clamp(2.25rem, 10vw, 3.5rem);
+  line-height: 1.12;
 }
 
 .intro-text {
   max-width: 42rem;
-  margin-block: 1rem;
+  margin-block: 0.75rem;
 }
 
 .welcome {
-  margin: 1.25rem 0 0;
-  padding: 1rem;
+  margin: 0.75rem 0 0;
+  padding: 0.75rem 1rem;
   border-left: 4px solid var(--color-accent);
   background: var(--color-card);
   font-weight: 600;
 }
 
 .content-section {
-  margin-block: 1.5rem;
+  margin-block: 1rem 1.5rem;
 }
 
 h2 {
-  margin: 0 0 0.85rem;
-  font-size: 1.5rem;
+  margin: 0 0 0.65rem;
+  font-size: clamp(1.5rem, 6vw, 1.75rem);
   line-height: 1.3;
 }
 
@@ -117,6 +147,10 @@ h2 {
   background: var(--color-card);
 }
 
+.hours-card {
+  border-top: 4px solid var(--color-accent);
+}
+
 .hours-list,
 .price-list {
   margin: 0;
@@ -126,11 +160,11 @@ h2 {
 
 .hours-list li,
 .price-list li {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 1rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 0.75rem;
+  padding: 0.8rem 1rem;
 }
 
 .hours-list li + li,
@@ -138,23 +172,31 @@ h2 {
   border-top: 1px solid var(--color-border);
 }
 
-.hours-list strong,
+.hours-day,
+.price-list span {
+  min-width: 0;
+}
+
+.hours-time,
 .price-list strong {
-  flex: 0 0 auto;
   text-align: right;
 }
 
+.hours-time {
+  white-space: nowrap;
+}
+
 .hours-list .closed {
-  flex-wrap: wrap;
+  grid-template-columns: minmax(0, 1fr) auto;
 }
 
 .location-card {
-  margin-top: 1rem;
+  margin-top: 0.75rem;
   padding: 1rem;
 }
 
 h3 {
-  margin: 0 0 0.5rem;
+  margin: 0 0 0.4rem;
   font-size: 1.125rem;
 }
 
@@ -169,13 +211,13 @@ address {
 }
 
 .membership-note {
-  padding: 1rem;
+  padding: 0.85rem 1rem;
   border-radius: 0.75rem;
   background: #E8EDFF;
 }
 
 .more-info {
-  margin-block: 2rem;
+  margin-block: 1.5rem;
   padding: 1rem;
   border: 2px solid var(--color-accent);
   border-radius: 0.75rem;
@@ -191,6 +233,20 @@ address {
   margin: 0;
 }
 
+@media (max-width: 22rem) {
+  .hours-list li,
+  .hours-list .closed,
+  .price-list li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.15rem;
+  }
+
+  .hours-time,
+  .price-list strong {
+    text-align: left;
+  }
+}
+
 @media (min-width: 40rem) {
   .site-header,
   main,
@@ -198,11 +254,20 @@ address {
     width: min(100% - 3rem, var(--content-width));
   }
 
+  .site-header {
+    padding-block: 1rem;
+  }
+
   .intro {
-    padding-block: 3rem 2rem;
+    padding-block: 2rem 1.25rem;
   }
 
   .content-section {
-    margin-block: 2rem;
+    margin-block: 1.5rem 2rem;
+  }
+
+  .hours-list li,
+  .price-list li {
+    padding: 1rem 1.25rem;
   }
 }
