@@ -1,8 +1,8 @@
 # Examen · La Rustine
 
-[Votre prénom et votre nom]
+[Camille BADET]
 
-**Mon site en ligne** : [l'adresse de votre site GitHub Pages]
+**Mon site en ligne** : [[l'adresse de votre site GitHub Pages](https://cambad2.github.io/examen-vibe-coding/)]
 
 ---
 
